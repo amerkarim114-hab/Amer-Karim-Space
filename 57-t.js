@@ -1,0 +1,4 @@
+(function(){try{var ls=window.localStorage,v=ls.getItem('vid');if(!v){v=(Math.random().toString(36).slice(2)+Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/g,'').slice(0,28);ls.setItem('vid',v)}
+var s=(Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/[^a-z0-9]/g,'').slice(0,24);
+function send(t){try{var b=JSON.stringify({v:v,s:s,t:t,l:(navigator.language||'').slice(0,5)});if(t==='end'&&navigator.sendBeacon){navigator.sendBeacon('/api/p',new Blob([b],{type:'text/plain'}))}else{fetch('/api/p',{method:'POST',body:b,keepalive:true,headers:{'content-type':'text/plain'}}).catch(function(){})}}catch(e){}}
+send('open');setInterval(function(){if(!document.hidden)send('ping')},20000);document.addEventListener('visibilitychange',function(){if(document.hidden)send('end');else send('ping')});addEventListener('pagehide',function(){send('end')})}catch(e){}})();
